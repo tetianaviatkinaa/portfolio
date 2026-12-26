@@ -1,0 +1,31 @@
+---
+import { Image } from 'astro:assets';
+import type { AboutPhoto } from './types';
+
+interface Props {
+  photo: AboutPhoto;
+}
+
+const { src, alt } = Astro.props.photo;
+---
+
+<!-- Fixed square box reserves space, so there's no layout shift while the photo loads. -->
+<div class="photo">
+  <Image src={src} alt={alt} widths={[192, 384]} sizes="12rem" class="image" loading="eager" />
+</div>
+
+<style>
+  .photo {
+    width: var(--page-photo);
+    aspect-ratio: 1;
+    overflow: hidden;
+    border-radius: var(--page-radius-lg);
+    background: var(--border);
+  }
+
+  .image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+</style>

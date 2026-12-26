@@ -1,0 +1,37 @@
+---
+interface Props {
+  /** Used for the heading id, so sections can be linked to: /work/slug#problem */
+  id: string;
+  title: string;
+}
+
+const { id, title } = Astro.props;
+---
+
+<section class="section case-sub" aria-labelledby={id}>
+  <h2 id={id}>{title}</h2>
+  <slot />
+</section>
+
+<style>
+  .section {
+    margin-top: var(--case-space-section);
+  }
+
+  h2 {
+    margin: 0 0 var(--case-space-m);
+    font-size: var(--case-text-h2);
+    font-weight: 500;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+
+  .section > :global(p) {
+    margin: 0;
+  }
+
+  .section > :global(p + p) {
+    margin-top: var(--case-space-s);
+  }
+</style>

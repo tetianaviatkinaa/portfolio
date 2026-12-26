@@ -1,0 +1,96 @@
+---
+import type { StackTool } from './types';
+
+interface Props {
+  tools: StackTool[];
+}
+
+const { tools } = Astro.props;
+---
+
+<!-- Small "Stack" label, a thin divider, then a row of tool icons that wraps on narrow screens. -->
+<section class="stack" aria-labelledby="stack-label">
+  <h2 id="stack-label" class="label">Stack</h2>
+  <ul class="tools" role="list">
+    {
+      tools.map((tool) => (
+        <li class="tool">
+          {tool.icon && (
+            <span class="icon" aria-hidden="true">
+              <img
+                src={tool.icon.src}
+                width={tool.icon.width}
+                height={tool.icon.height}
+                alt=""
+                loading="lazy"
+                decoding="async"
+              />
+            </span>
+          )}
+          <span class="name">{tool.name}</span>
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+<style>
+  .stack {
+    display: flex;
+    flex-direction: column;
+    gap: var(--page-space-m);
+  }
+
+  .label {
+    margin: 0;
+    padding-bottom: var(--page-space-s);
+    border-bottom: 1px solid var(--border);
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: var(--page-text-s);
+    font-weight: 400;
+    line-height: 1.4;
+  }
+
+  .tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--page-space-m) var(--page-space-l);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .tool {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--page-space-xs);
+    /* Fixed width keeps icons on an even rhythm whatever the name length; left-aligned so the
+       first icon lines up with the "Stack" label. */
+    width: var(--page-stack-item);
+  }
+
+  .icon {
+    display: grid;
+    place-items: center;
+    width: var(--page-stack-icon);
+    height: var(--page-stack-icon);
+    padding: var(--page-space-s);
+    border: 1px solid var(--border);
+    border-radius: var(--page-radius);
+  }
+
+  .icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .name {
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: var(--page-text-s);
+    line-height: 1.3;
+  }
+</style>

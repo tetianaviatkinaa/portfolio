@@ -1,0 +1,16 @@
+---
+/**
+ * Renders a plain-text prose field from the case study frontmatter.
+ * Paragraphs are separated by a blank line; single line breaks are treated as spaces.
+ */
+interface Props {
+  text: string;
+}
+
+const paragraphs = Astro.props.text
+  .split(/\n\s*\n/)
+  .map((p) => p.replace(/\s*\n\s*/g, ' ').trim())
+  .filter(Boolean);
+---
+
+{paragraphs.map((p) => <p>{p}</p>)}

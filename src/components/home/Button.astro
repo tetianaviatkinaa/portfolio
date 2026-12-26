@@ -1,0 +1,68 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+
+// Renders a link when `href` is set, otherwise a <button>. Extra attributes are passed through.
+type Props = {
+  variant?: 'primary' | 'secondary';
+  href?: string;
+} & HTMLAttributes<'button'> &
+  HTMLAttributes<'a'>;
+
+const { variant = 'primary', href, class: className, ...rest } = Astro.props;
+const Tag = href ? 'a' : 'button';
+---
+
+<Tag
+  class:list={['button', `button--${variant}`, className]}
+  href={href}
+  type={href ? undefined : (rest.type ?? 'button')}
+  {...rest}
+>
+  <slot />
+</Tag>
+
+<style>
+  .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.75rem; /* 44px touch target */
+    padding: 0 var(--home-space-md);
+    border: 1px solid transparent;
+    border-radius: var(--home-radius-sm);
+    font: inherit;
+    font-size: var(--home-text-m);
+    font-weight: 500;
+    line-height: 1;
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+      background-color var(--home-transition),
+      border-color var(--home-transition),
+      color var(--home-transition);
+  }
+
+  .button:focus-visible {
+    outline: 2px solid var(--text);
+    outline-offset: 3px;
+  }
+
+  .button--primary {
+    background: var(--text);
+    color: var(--bg);
+  }
+
+  .button--primary:hover {
+    background: color-mix(in srgb, var(--text) 85%, var(--bg));
+  }
+
+  .button--secondary {
+    background: transparent;
+    border-color: var(--border);
+    color: var(--text);
+  }
+
+  .button--secondary:hover {
+    border-color: var(--text-muted);
+  }
+</style>

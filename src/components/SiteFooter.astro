@@ -45,6 +45,14 @@ const missing = site.contacts.filter((c) => !c.href);
     gap: var(--space-s);
   }
 
+  .label {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: var(--font-size-small);
+    font-weight: var(--font-weight-regular);
+    color: var(--text-muted);
+  }
+
   .contacts {
     display: flex;
     flex-wrap: wrap;

@@ -29,7 +29,8 @@ const pageTitle = title === site.name ? title : `${title} · ${site.name}`;
   <body>
     <a class="skip-link visually-hidden" href="#main">Skip to content</a>
     <SiteHeader />
-    <main id="main" class="container" tabindex="-1">
+    <!-- Each page sets its own width and padding. -->
+    <main id="main" tabindex="-1">
       <slot />
     </main>
     <SiteFooter />

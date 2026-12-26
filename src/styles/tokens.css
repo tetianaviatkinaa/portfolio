@@ -14,16 +14,11 @@
   /* Typography */
   --font-sans: 'Geist Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-mono: 'Geist Mono Variable', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
-  --font-size-body: 1.0625rem;   /* 17px */
   --font-size-small: 0.875rem;   /* 14px, mono labels and metadata */
   --font-size-nav: 0.9375rem;    /* 15px, header name + nav; fits one line at 320px */
-  --font-size-h1: clamp(1.75rem, 1.4rem + 1.5vw, 2.25rem);
-  --font-size-h2: 1.25rem;
   --font-weight-regular: 400;
   --font-weight-medium: 500;
   --line-height-body: 1.6;
-  --line-height-tight: 1.2;
-  --measure: 65ch;               /* max line length for running text */
 
   /* Spacing */
   --space-2xs: 0.25rem;
@@ -35,8 +30,8 @@
   --space-2xl: 4rem;
 
   /* Layout */
-  --content-width: 45rem;        /* 720px content column */
-  --page-gutter: clamp(1rem, 5vw, 2rem);
+  --content-width: 45rem;        /* 720px content column, same as the pages */
+  --page-gutter: 1.25rem;        /* 2rem from 48rem up (below); matches the pages' gutters */
 
   /* Lines, focus, motion */
   --border-width: 1px;
@@ -44,4 +39,10 @@
   --focus-ring-offset: 3px;
   --underline-offset: 0.2em;
   --duration-fast: 150ms;
+}
+
+@media (min-width: 48rem) {
+  :root {
+    --page-gutter: 2rem;
+  }
 }

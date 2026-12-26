@@ -1,0 +1,55 @@
+---
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+
+interface Props {
+  src: ImageMetadata;
+  alt: string;
+  caption?: string;
+  /** Span the wide column instead of the text column. */
+  wide?: boolean;
+  /** Above-the-fold image: load eagerly with high fetch priority. Use once per page. */
+  priority?: boolean;
+}
+
+const { src, alt, caption, wide = false, priority = false } = Astro.props;
+
+// Rendered widths, so the browser picks the right file from srcset. Keep in sync with
+// --case-wide (60rem) and --case-measure (38em at up to 18px ≈ 43rem) in pages/work/[slug].astro.
+const sizes = wide
+  ? '(min-width: 65rem) 60rem, calc(100vw - 2.5rem)'
+  : '(min-width: 48rem) 43rem, calc(100vw - 2.5rem)';
+---
+
+<figure class:list={['figure', { 'case-wide': wide }]}>
+  {/* width/height come from the image metadata, so the browser reserves the space before it loads. */}
+  <Image src={src} alt={alt} layout="constrained" sizes={sizes} priority={priority} />
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>
+
+<style>
+  .figure {
+    margin: 0;
+  }
+
+  .figure :global(img) {
+    width: 100%;
+    height: auto;
+    /* Tall screens: cap the height and letterbox on the background instead of filling the column.
+       The box size is still known before load (aspect ratio + max-height), so nothing shifts. */
+    max-height: var(--case-image-max-height);
+    object-fit: contain;
+    border-radius: var(--case-radius);
+    /* Visible while the image loads; the box already has its final size. */
+    background: var(--border);
+  }
+
+  figcaption {
+    margin-top: var(--case-space-xs);
+    font-family: var(--font-mono);
+    font-size: var(--case-text-label);
+    line-height: 1.5;
+    color: var(--text-muted);
+    max-width: var(--case-measure);
+  }
+</style>
