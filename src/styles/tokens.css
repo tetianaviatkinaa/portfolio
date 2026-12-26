@@ -32,6 +32,7 @@
   /* Layout */
   --content-width: 45rem;        /* 720px content column, same as the pages */
   --page-gutter: 1.25rem;        /* 2rem from 48rem up (below); matches the pages' gutters */
+  --page-top: var(--space-m);    /* space between the header and page content; 2.5rem from 48rem up */
 
   /* Lines, focus, motion */
   --border-width: 1px;
@@ -44,5 +45,6 @@
 @media (min-width: 48rem) {
   :root {
     --page-gutter: 2rem;
+    --page-top: var(--space-xl);
   }
 }

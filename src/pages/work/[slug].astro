@@ -101,7 +101,7 @@ const hasFinalDesign = Boolean(entry.body?.trim());
       [wide-end];
     max-width: calc(var(--case-wide) + 2 * var(--case-gutter));
     margin-inline: auto;
-    padding: var(--case-space-l) var(--case-gutter) var(--case-space-section);
+    padding: var(--page-top) var(--case-gutter) var(--case-space-section); /* --page-top: shared, tokens.css */
     font-size: var(--case-text-body);
     line-height: 1.6;
   }

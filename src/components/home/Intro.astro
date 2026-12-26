@@ -20,14 +20,14 @@ const { email, cvUrl } = Astro.props;
   </p>
 
   <div class="actions">
-    {email ? <CopyEmailButton email={email} /> : <DevTodo>TODO: set email in src/pages/index.astro</DevTodo>}
+    {email ? <CopyEmailButton email={email} /> : <DevTodo>TODO: set email in src/data/site.ts</DevTodo>}
     {
       cvUrl ? (
         <Button variant="secondary" href={cvUrl}>
           Read my CV
         </Button>
       ) : (
-        <DevTodo>TODO: set CV link in src/pages/index.astro</DevTodo>
+        <DevTodo>TODO: set CV link in src/data/site.ts</DevTodo>
       )
     }
   </div>

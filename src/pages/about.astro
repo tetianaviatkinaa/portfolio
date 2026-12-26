@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../data/site';
 import CvLink from '../components/about/CvLink.astro';
 import DevTodo from '../components/about/DevTodo.astro';
 import Photo from '../components/about/Photo.astro';
@@ -25,9 +26,6 @@ const story: string[] = [
 // The section is hidden while the list is empty.
 const stack: StackTool[] = [];
 
-// TODO: CV link, e.g. '/cv.pdf' (file in public/) or a hosted URL. Hidden while empty.
-// The home page and footer link to the same CV, so move this into a shared site config.
-const cvUrl = '';
 ---
 
 <BaseLayout
@@ -46,7 +44,7 @@ const cvUrl = '';
 
     {stack.length > 0 ? <StackRow tools={stack} /> : <DevTodo>TODO: add your stack in src/pages/about.astro</DevTodo>}
 
-    {cvUrl ? <CvLink href={cvUrl} /> : <DevTodo>TODO: set the CV link in src/pages/about.astro</DevTodo>}
+    {site.cvUrl ? <CvLink href={site.cvUrl} /> : <DevTodo>TODO: set the CV link in src/data/site.ts</DevTodo>}
   </div>
 </BaseLayout>
 
@@ -85,7 +83,7 @@ const cvUrl = '';
     gap: var(--page-space-section);
     max-width: calc(var(--page-width) + 2 * var(--page-gutter));
     margin-inline: auto;
-    padding: var(--page-space-section) var(--page-gutter);
+    padding: var(--page-top) var(--page-gutter) var(--page-space-section); /* --page-top: shared, tokens.css */
     font-size: var(--page-text-m);
   }
 

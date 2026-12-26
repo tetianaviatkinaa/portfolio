@@ -1,14 +1,10 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../data/site';
 import CaseStudyList from '../components/home/CaseStudyList.astro';
 import Intro from '../components/home/Intro.astro';
 import type { CaseStudySummary } from '../components/home/types';
-
-// TODO: real contact details. The footer will need them too, so move them into a shared
-// site config when the footer is built. Empty values hide the button in production.
-const email = '';
-const cvUrl = '';
 
 // Case studies from src/content/work/, sorted by `order`. Drafts show in `astro dev` only,
 // matching /work/[slug]. Keep 2-4 published here (CLAUDE.md); move the rest to /experiments.
@@ -27,7 +23,7 @@ const caseStudies: CaseStudySummary[] = (
 
 <BaseLayout title="Tetiana Viatkina">
   <div class="home">
-    <Intro email={email} cvUrl={cvUrl} />
+    <Intro email={site.email} cvUrl={site.cvUrl} />
     <CaseStudyList studies={caseStudies} />
   </div>
 </BaseLayout>
@@ -61,7 +57,7 @@ const caseStudies: CaseStudySummary[] = (
     gap: var(--home-space-section);
     max-width: calc(var(--home-width) + 2 * var(--home-gutter));
     margin-inline: auto;
-    padding: var(--home-space-section) var(--home-gutter);
+    padding: var(--page-top) var(--home-gutter) var(--home-space-section); /* --page-top: shared, tokens.css */
   }
 
   @media (min-width: 48rem) {
