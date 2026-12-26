@@ -1,21 +1,105 @@
 ---
 import type { GetStaticPaths } from 'astro';
+import { Image } from 'astro:assets';
+import { getCollection, render, type CollectionEntry } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 
-// TODO: load case studies from a `src/content/work/` content collection and return one path per entry.
-// Returning no paths for now, so no /work/* pages are generated yet.
-export const getStaticPaths = (() => {
-  return [];
+export const getStaticPaths = (async () => {
+  const work = await getCollection('work');
+  return work.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
 }) satisfies GetStaticPaths;
 
-const { slug } = Astro.params;
+interface Props {
+  entry: CollectionEntry<'work'>;
+}
+
+const { entry } = Astro.props;
+const { title, summary, role, timeline, tools, result, cover } = entry.data;
+const { Content } = await render(entry);
 ---
 
-<BaseLayout title="Case study">
-  <h1>{slug}</h1>
-  <!-- TODO: summary (what it was, role, timeline, tools, result in 1-2 lines) -->
-  <!-- TODO: problem -->
-  <!-- TODO: 2-3 key decisions with tradeoffs -->
-  <!-- TODO: final design -->
-  <!-- TODO: outcome or learning (never invent metrics) -->
+<BaseLayout title={title} description={summary}>
+  <article class="case-study">
+    <header class="intro">
+      <h1>{title}</h1>
+      <p class="summary">{summary}</p>
+      <dl class="facts">
+        <div>
+          <dt class="label">Role</dt>
+          <dd>{role}</dd>
+        </div>
+        <div>
+          <dt class="label">Timeline</dt>
+          <dd>{timeline}</dd>
+        </div>
+        <div>
+          <dt class="label">Tools</dt>
+          <dd>{tools.join(', ')}</dd>
+        </div>
+        <div>
+          <dt class="label">Result</dt>
+          <dd>{result}</dd>
+        </div>
+      </dl>
+    </header>
+
+    {cover && <Image class="cover" src={cover.src} alt={cover.alt} loading="eager" />}
+
+    <div class="prose">
+      <Content />
+    </div>
+  </article>
 </BaseLayout>
+
+<style>
+  .case-study {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xl);
+  }
+
+  .intro {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-m);
+  }
+
+  .summary {
+    max-width: var(--measure);
+    color: var(--text-muted);
+  }
+
+  .facts {
+    display: grid;
+    gap: var(--space-m);
+    margin: 0;
+    padding-top: var(--space-m);
+    border-top: var(--border-width) solid var(--border);
+  }
+
+  .facts dd {
+    margin: 0;
+  }
+
+  .prose {
+    max-width: var(--measure);
+  }
+
+  .prose :global(h2) {
+    margin-top: var(--space-xl);
+  }
+
+  .prose :global(h3) {
+    margin-top: var(--space-l);
+    font-size: var(--font-size-body);
+  }
+
+  .prose :global(p) {
+    margin-top: var(--space-s);
+  }
+
+  /* The article gap already spaces the prose from the intro. */
+  .prose > :global(:first-child) {
+    margin-top: 0;
+  }
+</style>
