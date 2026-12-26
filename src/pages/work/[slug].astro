@@ -1,21 +1,199 @@
 ---
-import type { GetStaticPaths } from 'astro';
+import type { GetStaticPaths, InferGetStaticPropsType } from 'astro';
+import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import CaseSection from '../../components/case-study/CaseSection.astro';
+import CaseSummary from '../../components/case-study/CaseSummary.astro';
+import Decision from '../../components/case-study/Decision.astro';
+import Paragraphs from '../../components/case-study/Paragraphs.astro';
 
-// TODO: load case studies from a `src/content/work/` content collection and return one path per entry.
-// Returning no paths for now, so no /work/* pages are generated yet.
-export const getStaticPaths = (() => {
-  return [];
+export const getStaticPaths = (async () => {
+  // Drafts are previewable in `astro dev` but never built for production.
+  const entries = await getCollection('work', ({ data }) => import.meta.env.DEV || !data.draft);
+  return entries.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
 }) satisfies GetStaticPaths;
 
-const { slug } = Astro.params;
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+
+const { entry } = Astro.props;
+const { data } = entry;
+// The Markdown body holds the final design: prose and screens.
+const { Content: FinalDesign } = await render(entry);
+const hasFinalDesign = Boolean(entry.body?.trim());
 ---
 
-<BaseLayout title="Case study">
-  <h1>{slug}</h1>
-  <!-- TODO: summary (what it was, role, timeline, tools, result in 1-2 lines) -->
-  <!-- TODO: problem -->
-  <!-- TODO: 2-3 key decisions with tradeoffs -->
-  <!-- TODO: final design -->
-  <!-- TODO: outcome or learning (never invent metrics) -->
+<BaseLayout title={data.title} description={data.description}>
+  <article class="case">
+    <a class="back" href="/">
+      <span aria-hidden="true">←</span> All work
+    </a>
+
+    {
+      data.draft && (
+        <p class="draft" role="note">
+          Draft: visible in dev only, not built for production.
+        </p>
+      )
+    }
+
+    <CaseSummary data={data} />
+
+    <CaseSection id="problem" title="Problem">
+      <Paragraphs text={data.problem} />
+    </CaseSection>
+
+    <CaseSection id="decisions" title="Key decisions">
+      <ol class="decisions" role="list">
+        {data.decisions.map((decision, i) => <Decision index={i + 1} {...decision} />)}
+      </ol>
+    </CaseSection>
+
+    {
+      hasFinalDesign && (
+        <CaseSection id="final-design" title="Final design">
+          <div class="final-design case-sub">
+            <FinalDesign />
+          </div>
+        </CaseSection>
+      )
+    }
+
+    <CaseSection id="outcome" title="Outcome">
+      <Paragraphs text={data.outcome} />
+    </CaseSection>
+  </article>
 </BaseLayout>
+
+<style>
+  /*
+    Route-level layout values. They live here because this page owns them; promote them to
+    src/styles/tokens.css once other pages need the same scale.
+  */
+  .case {
+    --case-measure: 38em; /* ~65 characters of Geist per line */
+    --case-wide: 60rem; /* screens and the cover can be wider than the text */
+    --case-gutter: clamp(1.25rem, 5vw, 2.5rem);
+
+    --case-text-body: clamp(1rem, 0.95rem + 0.25vw, 1.125rem); /* 16 → 18px */
+    --case-text-h1: clamp(2rem, 1.6rem + 2vw, 3rem);
+    --case-text-h2: clamp(1.375rem, 1.25rem + 0.6vw, 1.75rem);
+    --case-text-label: 0.8125rem;
+
+    --case-space-2xs: 0.25rem;
+    --case-space-xs: 0.5rem;
+    --case-space-s: 1rem;
+    --case-space-m: 1.5rem;
+    --case-space-l: 2.5rem;
+    --case-space-section: clamp(4rem, 3rem + 5vw, 6.5rem);
+
+    --case-radius: 0.375rem;
+    --case-image-max-height: 85svh;
+
+    /*
+      Two nested columns: text (readable measure) inside wide (images).
+      Sections opt into the same columns with `subgrid`, so any child can break out to `wide`.
+    */
+    display: grid;
+    grid-template-columns:
+      [wide-start] minmax(0, 1fr)
+      [text-start] minmax(0, var(--case-measure))
+      [text-end] minmax(0, 1fr)
+      [wide-end];
+    max-width: calc(var(--case-wide) + 2 * var(--case-gutter));
+    margin-inline: auto;
+    padding: var(--case-space-l) var(--case-gutter) var(--case-space-section);
+    font-size: var(--case-text-body);
+    line-height: 1.6;
+  }
+
+  .case > :global(*),
+  .case :global(.case-sub > *) {
+    grid-column: text;
+  }
+
+  .case > :global(.case-sub),
+  .case :global(.case-sub > .case-sub) {
+    grid-column: wide;
+    display: grid;
+    grid-template-columns: subgrid;
+    align-content: start;
+  }
+
+  .case :global(.case-wide) {
+    grid-column: wide;
+  }
+
+  /* Links and focus. No accent color yet (see tokens.css), so links use the text color. */
+  .case :global(a) {
+    color: inherit;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+
+  .case :global(a:focus-visible) {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  /* `.case .back` outranks the generic `.case a` rule above. */
+  .case .back {
+    justify-self: start;
+    margin-bottom: var(--case-space-l);
+    font-family: var(--font-mono);
+    font-size: var(--case-text-label);
+    color: var(--text-muted);
+    text-decoration: none;
+  }
+
+  .case .back:hover {
+    color: var(--text);
+    text-decoration: underline;
+  }
+
+  .draft {
+    margin: 0 0 var(--case-space-l);
+    padding: var(--case-space-xs) var(--case-space-s);
+    border: 1px dashed var(--text-muted);
+    border-radius: var(--case-radius);
+    font-family: var(--font-mono);
+    font-size: var(--case-text-label);
+  }
+
+  .decisions {
+    display: grid;
+    gap: var(--case-space-l);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* Final design: rendered Markdown. Text stays in the reading column, images go wide. */
+  .final-design > :global(*) {
+    margin: 0;
+  }
+
+  .final-design > :global(* + *) {
+    margin-top: var(--case-space-s);
+  }
+
+  .final-design > :global(p:has(> img:only-child)) {
+    grid-column: wide;
+    margin-block: var(--case-space-l);
+  }
+
+  .final-design :global(img) {
+    width: 100%;
+    height: auto;
+    max-height: var(--case-image-max-height); /* same letterboxing as CaseFigure */
+    object-fit: contain;
+    border-radius: var(--case-radius);
+    background: var(--border);
+  }
+
+  .final-design :global(h3) {
+    margin-top: var(--case-space-l);
+    font-size: inherit;
+    font-weight: 500;
+  }
+</style>

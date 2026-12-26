@@ -1,0 +1,93 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import CaseFigure from './CaseFigure.astro';
+
+interface Props {
+  data: CollectionEntry<'work'>['data'];
+}
+
+const { data } = Astro.props;
+
+const typeLabel = {
+  client: 'Client project',
+  concept: 'Concept project',
+  'side-project': 'Side project',
+}[data.type];
+
+const facts = [
+  { term: 'Role', value: data.role },
+  { term: 'Timeline', value: data.timeline },
+  ...(data.team ? [{ term: 'Team', value: data.team }] : []),
+  { term: 'Tools', value: data.tools.join(', ') },
+];
+---
+
+<header class="summary case-sub">
+  <p class="type">{typeLabel}</p>
+  <h1>{data.title}</h1>
+  <p class="description">{data.description}</p>
+
+  <dl class="facts">
+    {
+      facts.map(({ term, value }) => (
+        <div>
+          <dt>{term}</dt>
+          <dd>{value}</dd>
+        </div>
+      ))
+    }
+    <div class="result">
+      <dt>Result</dt>
+      <dd>{data.result}</dd>
+    </div>
+  </dl>
+
+  <CaseFigure src={data.cover.src} alt={data.cover.alt} caption={data.cover.caption} wide priority />
+</header>
+
+<style>
+  .type,
+  dt {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: var(--case-text-label);
+    line-height: 1.5;
+    color: var(--text-muted);
+  }
+
+  h1 {
+    margin: var(--case-space-s) 0 0;
+    font-size: var(--case-text-h1);
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  .description {
+    margin: var(--case-space-m) 0 0;
+    color: var(--text-muted);
+    text-wrap: pretty;
+  }
+
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+    gap: var(--case-space-m);
+    margin: var(--case-space-l) 0 0;
+    padding-top: var(--case-space-m);
+    border-top: 1px solid var(--border);
+  }
+
+  dd {
+    margin: var(--case-space-2xs) 0 0;
+  }
+
+  .result {
+    grid-column: 1 / -1;
+  }
+
+  .summary > :global(.figure) {
+    margin-top: var(--case-space-l);
+  }
+</style>
