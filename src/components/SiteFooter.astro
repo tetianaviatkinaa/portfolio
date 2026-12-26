@@ -1,10 +1,10 @@
 ---
-import { site } from '../data/site';
+import { contacts, site } from '../data/site';
 
 const year = new Date().getFullYear();
 const isExternal = (href: string) => /^https?:\/\//.test(href);
-const ready = site.contacts.filter((c) => c.href);
-const missing = site.contacts.filter((c) => !c.href);
+const ready = contacts.filter((c) => c.href);
+const missing = contacts.filter((c) => !c.href);
 ---
 
 <footer class="site-footer">
