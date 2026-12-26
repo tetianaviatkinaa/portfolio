@@ -1,0 +1,62 @@
+---
+import CaseStudyCard from './CaseStudyCard.astro';
+import DevTodo from './DevTodo.astro';
+import type { CaseStudySummary } from './types';
+
+interface Props {
+  studies: CaseStudySummary[];
+}
+
+const { studies } = Astro.props;
+const hasStudies = studies.length > 0;
+---
+
+{
+  (hasStudies || import.meta.env.DEV) && (
+    <section class="work" aria-labelledby="work-heading">
+      <h2 id="work-heading" class="label">
+        Selected work
+      </h2>
+      {hasStudies ? (
+        <ul class="list" role="list">
+          {studies.map((study) => (
+            <li>
+              <CaseStudyCard study={study} />
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <DevTodo>TODO: add 2-4 case studies (see src/pages/index.astro)</DevTodo>
+      )}
+    </section>
+  )
+}
+
+<style>
+  .work {
+    display: flex;
+    flex-direction: column;
+    gap: var(--home-space-lg);
+  }
+
+  .label {
+    margin: 0;
+    padding-bottom: var(--home-space-sm);
+    border-bottom: 1px solid var(--border);
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: var(--home-text-s);
+    font-weight: 400;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+  }
+
+  .list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--home-space-section);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+</style>

@@ -1,0 +1,66 @@
+---
+import Button from './Button.astro';
+import CopyEmailButton from './CopyEmailButton.astro';
+import DevTodo from './DevTodo.astro';
+
+interface Props {
+  email?: string;
+  cvUrl?: string;
+}
+
+const { email, cvUrl } = Astro.props;
+---
+
+<section class="intro" aria-labelledby="intro-heading">
+  <!-- TODO: final intro copy. Draft based on CLAUDE.md; add what you focus on (domains, kinds of problems). -->
+  <h1 id="intro-heading" class="heading">Hi, I’m Tetiana, a product designer.</h1>
+  <p class="lead">
+    I’ve been designing digital products for about two years. I’m currently looking for my next
+    role.
+  </p>
+
+  <div class="actions">
+    {email ? <CopyEmailButton email={email} /> : <DevTodo>TODO: set email in src/pages/index.astro</DevTodo>}
+    {
+      cvUrl ? (
+        <Button variant="secondary" href={cvUrl}>
+          Read my CV
+        </Button>
+      ) : (
+        <DevTodo>TODO: set CV link in src/pages/index.astro</DevTodo>
+      )
+    }
+  </div>
+</section>
+
+<style>
+  .intro {
+    display: flex;
+    flex-direction: column;
+    gap: var(--home-space-md);
+  }
+
+  .heading {
+    margin: 0;
+    font-size: var(--home-text-l);
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+
+  .lead {
+    max-width: 65ch;
+    margin: 0;
+    color: var(--text-muted);
+    font-size: var(--home-text-m);
+    text-wrap: pretty;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--home-space-sm);
+    margin-top: var(--home-space-sm);
+  }
+</style>
