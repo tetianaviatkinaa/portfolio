@@ -4,6 +4,9 @@ import '@fontsource-variable/geist';
 import '@fontsource-variable/geist-mono';
 import '../styles/tokens.css';
 import '../styles/global.css';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import { site } from '../data/site';
 
 interface Props {
   title: string;
@@ -11,8 +14,7 @@ interface Props {
 }
 
 const { title, description } = Astro.props;
-const siteName = 'Tetiana Viatkina';
-const pageTitle = title === siteName ? title : `${title} · ${siteName}`;
+const pageTitle = title === site.name ? title : `${title} · ${site.name}`;
 ---
 
 <!doctype html>
@@ -25,10 +27,30 @@ const pageTitle = title === siteName ? title : `${title} · ${siteName}`;
     <!-- TODO: favicon -->
   </head>
   <body>
-    <!-- TODO: header nav (name links home, About, Experiments) -->
-    <main>
+    <a class="skip-link visually-hidden" href="#main">Skip to content</a>
+    <SiteHeader />
+    <!-- Each page sets its own width and padding. -->
+    <main id="main" tabindex="-1">
       <slot />
     </main>
-    <!-- TODO: footer with contacts (email, CV, LinkedIn, X, Threads as needed) -->
+    <SiteFooter />
   </body>
 </html>
+
+<style>
+  main {
+    flex: 1;
+  }
+
+  main:focus {
+    outline: none;
+  }
+
+  .skip-link:focus {
+    position: absolute;
+    top: var(--space-xs);
+    left: var(--space-xs);
+    padding: var(--space-xs) var(--space-s);
+    background: var(--bg);
+  }
+</style>

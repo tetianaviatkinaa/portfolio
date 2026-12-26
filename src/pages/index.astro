@@ -1,4 +1,5 @@
 ---
+import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import CaseStudyList from '../components/home/CaseStudyList.astro';
 import Intro from '../components/home/Intro.astro';
@@ -9,9 +10,19 @@ import type { CaseStudySummary } from '../components/home/types';
 const email = '';
 const cvUrl = '';
 
-// TODO: the 2-4 strongest case studies, from the `src/content/work/` collection once it exists
-// (e.g. map `getCollection('work')` entries to CaseStudySummary). Each card opens /work/[slug].
-const caseStudies: CaseStudySummary[] = [];
+// Case studies from src/content/work/, sorted by `order`. Drafts show in `astro dev` only,
+// matching /work/[slug]. Keep 2-4 published here (CLAUDE.md); move the rest to /experiments.
+const caseStudies: CaseStudySummary[] = (
+  await getCollection('work', ({ data }) => import.meta.env.DEV || !data.draft)
+)
+  .sort((a, b) => a.data.order - b.data.order)
+  .map(({ id, data }) => ({
+    slug: id,
+    title: data.title,
+    description: data.description,
+    role: data.role,
+    image: data.cover && { src: data.cover.src, alt: data.cover.alt },
+  }));
 ---
 
 <BaseLayout title="Tetiana Viatkina">

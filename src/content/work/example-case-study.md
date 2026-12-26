@@ -1,6 +1,7 @@
 ---
 # TEMPLATE: copy this file to `src/content/work/<slug>.md`, fill it in and remove `draft: true`.
 # This draft only renders in `npm run dev` (at /work/example-case-study); it is never built for production.
+# A cover is required once `draft: true` is removed.
 draft: true
 
 title: 'TODO: Project title'
@@ -10,6 +11,7 @@ role: 'TODO: Your role, e.g. Product designer (solo)'
 timeline: 'TODO: e.g. 6 weeks, 2025'
 team: 'TODO: Optional, e.g. 1 PM, 2 engineers'
 tools: ['Figma', 'TODO']
+order: 1 # position on the home page, lowest first
 result: 'TODO: The result in one or two lines. Use real numbers only; if there are none, say what shipped or what you learned.'
 cover:
   src: ./example-case-study/cover.png

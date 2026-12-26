@@ -42,7 +42,12 @@ const facts = [
     </div>
   </dl>
 
-  <CaseFigure src={data.cover.src} alt={data.cover.alt} caption={data.cover.caption} wide priority />
+  {/* Only drafts can lack a cover (see src/content.config.ts). */}
+  {
+    data.cover && (
+      <CaseFigure src={data.cover.src} alt={data.cover.alt} caption={data.cover.caption} wide priority />
+    )
+  }
 </header>
 
 <style>

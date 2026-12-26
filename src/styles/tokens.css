@@ -8,9 +8,41 @@
   --text: #0c0c0c;        /* near black (provisional) */
   --text-muted: #6b6863;  /* mid grey (confirmed), ~5.0:1 on --bg, passes WCAG AA */
   --border: #e3e1dd;      /* very light line (provisional) */
-  /* TODO: one accent color for links and focus states, not chosen yet. */
+  /* TODO: one accent color for links and focus states, not chosen yet. Until then focus uses --text. */
+  --focus-color: var(--text);
 
   /* Typography */
   --font-sans: 'Geist Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-mono: 'Geist Mono Variable', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  --font-size-small: 0.875rem;   /* 14px, mono labels and metadata */
+  --font-size-nav: 0.9375rem;    /* 15px, header name + nav; fits one line at 320px */
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --line-height-body: 1.6;
+
+  /* Spacing */
+  --space-2xs: 0.25rem;
+  --space-xs: 0.5rem;
+  --space-s: 0.75rem;
+  --space-m: 1rem;
+  --space-l: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 4rem;
+
+  /* Layout */
+  --content-width: 45rem;        /* 720px content column, same as the pages */
+  --page-gutter: 1.25rem;        /* 2rem from 48rem up (below); matches the pages' gutters */
+
+  /* Lines, focus, motion */
+  --border-width: 1px;
+  --focus-ring-width: 2px;
+  --focus-ring-offset: 3px;
+  --underline-offset: 0.2em;
+  --duration-fast: 150ms;
+}
+
+@media (min-width: 48rem) {
+  :root {
+    --page-gutter: 2rem;
+  }
 }

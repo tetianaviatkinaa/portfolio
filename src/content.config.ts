@@ -20,41 +20,49 @@ const work = defineCollection({
       caption: z.string().optional(),
     });
 
-    return z.object({
-      // Summary
-      title: z.string(),
-      /** One-line description, also used for the meta description and the home card. */
-      description: z.string(),
-      /** Label concept and side projects honestly. */
-      type: z.enum(['client', 'concept', 'side-project']),
-      role: z.string(),
-      timeline: z.string(),
-      team: z.string().optional(),
-      tools: z.array(z.string()).min(1),
-      /** Result in 1-2 lines. Never invent metrics: state what was learned if there are no numbers. */
-      result: z.string(),
-      cover: figure,
+    return z
+      .object({
+        // Summary
+        title: z.string(),
+        /** One-line description, also used for the meta description and the home card. */
+        description: z.string(),
+        /** Label concept and side projects honestly. */
+        type: z.enum(['client', 'concept', 'side-project']),
+        role: z.string(),
+        timeline: z.string(),
+        team: z.string().optional(),
+        tools: z.array(z.string()).min(1),
+        /** Result in 1-2 lines. Never invent metrics: state what was learned if there are no numbers. */
+        result: z.string(),
+        /** Required for published case studies; optional while `draft: true` (enforced below). */
+        cover: figure.optional(),
+        /** Position on the home page, lowest first. */
+        order: z.number().int().positive(),
 
-      // Sections. Prose fields accept several paragraphs separated by a blank line.
-      problem: z.string(),
-      decisions: z
-        .array(
-          z.object({
-            title: z.string(),
-            /** What you chose and why. */
-            decision: z.string(),
-            /** What you gave up, or the risk you accepted. */
-            tradeoff: z.string(),
-            image: figure.optional(),
-          }),
-        )
-        .min(2, 'Show 2-3 key decisions.')
-        .max(3, 'Show 2-3 key decisions.'),
-      outcome: z.string(),
+        // Sections. Prose fields accept several paragraphs separated by a blank line.
+        problem: z.string(),
+        decisions: z
+          .array(
+            z.object({
+              title: z.string(),
+              /** What you chose and why. */
+              decision: z.string(),
+              /** What you gave up, or the risk you accepted. */
+              tradeoff: z.string(),
+              image: figure.optional(),
+            }),
+          )
+          .min(2, 'Show 2-3 key decisions.')
+          .max(3, 'Show 2-3 key decisions.'),
+        outcome: z.string(),
 
-      /** Drafts render in `astro dev` only and are never built for production. */
-      draft: z.boolean().default(false),
-    });
+        /** Drafts render in `astro dev` only and are never built for production. */
+        draft: z.boolean().default(false),
+      })
+      .refine((data) => data.draft || data.cover, {
+        path: ['cover'],
+        message: 'A cover image is required unless the case study is a draft (draft: true).',
+      });
   },
 });
 
