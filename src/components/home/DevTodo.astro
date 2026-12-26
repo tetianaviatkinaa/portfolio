@@ -1,0 +1,24 @@
+---
+// Marks missing content in `astro dev` only. Renders nothing in production builds,
+// so unfinished parts are visible while working but never ship as placeholders.
+---
+
+{
+  import.meta.env.DEV && (
+    <p class="dev-todo">
+      <slot />
+    </p>
+  )
+}
+
+<style>
+  .dev-todo {
+    margin: 0;
+    padding: var(--home-space-sm) var(--home-space-md);
+    border: 1px dashed var(--text-muted);
+    border-radius: var(--home-radius-sm);
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: var(--home-text-s);
+  }
+</style>

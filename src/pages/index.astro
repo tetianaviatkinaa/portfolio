@@ -1,10 +1,62 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import CaseStudyList from '../components/home/CaseStudyList.astro';
+import Intro from '../components/home/Intro.astro';
+import type { CaseStudySummary } from '../components/home/types';
+
+// TODO: real contact details. The footer will need them too, so move them into a shared
+// site config when the footer is built. Empty values hide the button in production.
+const email = '';
+const cvUrl = '';
+
+// TODO: the 2-4 strongest case studies, from the `src/content/work/` collection once it exists
+// (e.g. map `getCollection('work')` entries to CaseStudySummary). Each card opens /work/[slug].
+const caseStudies: CaseStudySummary[] = [];
 ---
 
 <BaseLayout title="Tetiana Viatkina">
-  <!-- TODO: intro, "Hi, I'm Tetiana..." in 2-3 sentences, centered column, left-aligned text -->
-  <h1>Tetiana Viatkina</h1>
-  <!-- TODO: "Copy email" (primary) and "Read my CV" (secondary) buttons -->
-  <!-- TODO: case studies, 2-4 strongest, one large card each (image, title, one-liner, role) -->
+  <div class="home">
+    <Intro email={email} cvUrl={cvUrl} />
+    <CaseStudyList studies={caseStudies} />
+  </div>
 </BaseLayout>
+
+<style>
+  /*
+    Home page scale. Kept here because this change is limited to the home page;
+    promote these to src/styles/tokens.css once other pages need the same values.
+    Three text sizes in total, per CLAUDE.md.
+  */
+  .home {
+    --home-width: 45rem; /* 720px */
+    --home-gutter: 1.25rem;
+
+    --home-text-l: clamp(1.5rem, 1.3rem + 0.8vw, 1.75rem);
+    --home-text-m: 1.0625rem; /* 17px */
+    --home-text-s: 0.8125rem; /* 13px, mono labels */
+
+    --home-space-xs: 0.25rem;
+    --home-space-sm: 0.75rem;
+    --home-space-md: 1.25rem;
+    --home-space-lg: 2rem;
+    --home-space-section: 4rem;
+
+    --home-radius-sm: 0.5rem;
+    --home-radius-lg: 0.75rem;
+    --home-transition: 150ms ease;
+
+    display: flex;
+    flex-direction: column;
+    gap: var(--home-space-section);
+    max-width: calc(var(--home-width) + 2 * var(--home-gutter));
+    margin-inline: auto;
+    padding: var(--home-space-section) var(--home-gutter);
+  }
+
+  @media (min-width: 48rem) {
+    .home {
+      --home-gutter: 2rem;
+      --home-space-section: 6rem;
+    }
+  }
+</style>
