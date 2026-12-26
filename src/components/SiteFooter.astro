@@ -1,0 +1,65 @@
+---
+import { site } from '../data/site';
+
+const year = new Date().getFullYear();
+const isExternal = (href: string) => /^https?:\/\//.test(href);
+const ready = site.contacts.filter((c) => c.href);
+const missing = site.contacts.filter((c) => !c.href);
+---
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    {(ready.length > 0 || import.meta.env.DEV) && <h2 class="label">Contact</h2>}
+    {
+      ready.length > 0 && (
+        <ul class="contacts" role="list">
+          {ready.map((c) => (
+            <li>
+              <a href={c.href} rel={isExternal(c.href) ? 'me noopener' : undefined}>
+                {c.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+    {
+      import.meta.env.DEV && missing.length > 0 && (
+        <p class="todo">TODO (dev only): add links for {missing.map((c) => c.label).join(', ')} in src/data/site.ts</p>
+      )
+    }
+    <p class="label">© {year} {site.name}</p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    margin-top: var(--space-2xl);
+    padding-block: var(--space-xl);
+    border-top: var(--border-width) solid var(--border);
+  }
+
+  .footer-inner {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-s);
+  }
+
+  .contacts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs) var(--space-l);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .todo {
+    font-family: var(--font-mono);
+    font-size: var(--font-size-small);
+    color: var(--text-muted);
+    border: var(--border-width) dashed var(--text-muted);
+    padding: var(--space-xs) var(--space-s);
+    overflow-wrap: anywhere;
+  }
+</style>
