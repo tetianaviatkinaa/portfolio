@@ -80,7 +80,7 @@ const hasPublished = allExperiments.some((item) => !item.draft);
     gap: var(--page-space-section);
     max-width: calc(var(--page-width) + 2 * var(--page-gutter));
     margin-inline: auto;
-    padding: var(--page-space-section) var(--page-gutter);
+    padding: var(--page-top) var(--page-gutter) var(--page-space-section); /* --page-top: shared, tokens.css */
     font-size: var(--page-text-m);
   }
 
