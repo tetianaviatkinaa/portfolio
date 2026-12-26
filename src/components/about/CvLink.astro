@@ -1,0 +1,59 @@
+---
+interface Props {
+  href: string;
+}
+
+const { href } = Astro.props;
+const isPdf = /\.pdf($|[?#])/i.test(href);
+---
+
+<a class="cv-link" href={href}>
+  <span class="text">Read my CV</span>
+  {isPdf && <span class="meta">PDF</span>}
+  <span class="arrow" aria-hidden="true">→</span>
+</a>
+
+<style>
+  .cv-link {
+    display: inline-flex;
+    align-items: baseline;
+    gap: var(--page-space-xs);
+    align-self: flex-start;
+    color: var(--text);
+    font-weight: 500;
+    text-decoration: none;
+  }
+
+  .text {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+    text-decoration-color: var(--text-muted);
+    transition: text-decoration-color var(--page-transition);
+  }
+
+  .cv-link:hover .text {
+    text-decoration-color: currentColor;
+  }
+
+  .meta {
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: var(--page-text-s);
+    font-weight: 400;
+  }
+
+  .arrow {
+    transition: transform var(--page-transition);
+  }
+
+  .cv-link:hover .arrow {
+    transform: translateX(0.15em);
+  }
+
+  .cv-link:focus-visible {
+    outline: 2px solid var(--text);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+</style>

@@ -1,0 +1,162 @@
+---
+import { Image } from 'astro:assets';
+import { kindLabels, type Experiment } from './types';
+
+interface Props {
+  experiment: Experiment;
+}
+
+const { title, description, kind, year, href, image, draft } = Astro.props.experiment;
+const isExternal = href ? /^https?:\/\//.test(href) : false;
+---
+
+<!--
+  When there's a link, the title link stretches over the whole card (::after), so the card is
+  one click target while screen readers hear only the title as the link name.
+-->
+<article class:list={['card', { 'is-link': href }]}>
+  {
+    image && (
+      <div class="media">
+        <Image
+          src={image.src}
+          alt={image.alt}
+          widths={[360, 540, 720]}
+          sizes="(min-width: 48rem) 22rem, 100vw"
+          class="image"
+        />
+      </div>
+    )
+  }
+  <div class="body">
+    <p class="meta">
+      <span class="kind">{kindLabels[kind]}</span>
+      {year && <span>{year}</span>}
+      {draft && <span class="draft">Draft · dev only</span>}
+    </p>
+    <h2 class="title">
+      {
+        href ? (
+          <a class="link" href={href}>
+            {title}
+            {isExternal && (
+              <span class="external" aria-hidden="true">
+                ↗
+              </span>
+            )}
+          </a>
+        ) : (
+          title
+        )
+      }
+    </h2>
+    <p class="description">{description}</p>
+  </div>
+</article>
+
+<style>
+  .card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--page-space-m);
+    height: 100%;
+  }
+
+  /* Fixed aspect ratio reserves space, so there's no layout shift while the image loads. */
+  .media {
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: var(--page-radius-lg);
+    background: var(--border);
+    transition: border-color var(--page-transition);
+  }
+
+  .image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--page-space-xs);
+  }
+
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--page-space-s);
+    margin: 0 0 var(--page-space-xs);
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: var(--page-text-s);
+    line-height: 1.4;
+  }
+
+  /* The concept / side project label: outlined so it reads as a label, not a link or button. */
+  .kind {
+    padding: 0 var(--page-space-xs);
+    border: 1px solid var(--border);
+    border-radius: 0.25rem;
+    color: var(--text);
+  }
+
+  .draft {
+    color: var(--text);
+  }
+
+  .title {
+    margin: 0;
+    font-size: var(--page-text-m);
+    font-weight: 500;
+    line-height: 1.35;
+  }
+
+  .link {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+    transition: text-decoration-color var(--page-transition);
+  }
+
+  .link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: var(--page-radius-lg);
+  }
+
+  .external {
+    margin-left: 0.2em;
+    color: var(--text-muted);
+  }
+
+  .link:focus-visible {
+    outline: none;
+  }
+
+  .link:focus-visible::after {
+    outline: 2px solid var(--text);
+    outline-offset: 4px;
+  }
+
+  .is-link:hover .link {
+    text-decoration-color: currentColor;
+  }
+
+  .is-link:hover .media {
+    border-color: var(--text-muted);
+  }
+
+  .description {
+    margin: 0;
+    color: var(--text-muted);
+    line-height: 1.6;
+    text-wrap: pretty;
+  }
+</style>

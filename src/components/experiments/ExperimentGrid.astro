@@ -1,0 +1,38 @@
+---
+import ExperimentCard from './ExperimentCard.astro';
+import type { Experiment } from './types';
+
+interface Props {
+  experiments: Experiment[];
+}
+
+const { experiments } = Astro.props;
+---
+
+<!-- 1 column on mobile, 2 columns from 40rem up. -->
+<ul class="grid" role="list">
+  {
+    experiments.map((experiment) => (
+      <li>
+        <ExperimentCard experiment={experiment} />
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--page-space-xl) var(--page-space-l);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  @media (min-width: 40rem) {
+    .grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>
