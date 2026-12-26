@@ -1,0 +1,21 @@
+---
+import type { GetStaticPaths } from 'astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+// TODO: load case studies from a `src/content/work/` content collection and return one path per entry.
+// Returning no paths for now, so no /work/* pages are generated yet.
+export const getStaticPaths = (() => {
+  return [];
+}) satisfies GetStaticPaths;
+
+const { slug } = Astro.params;
+---
+
+<BaseLayout title="Case study">
+  <h1>{slug}</h1>
+  <!-- TODO: summary (what it was, role, timeline, tools, result in 1-2 lines) -->
+  <!-- TODO: problem -->
+  <!-- TODO: 2-3 key decisions with tradeoffs -->
+  <!-- TODO: final design -->
+  <!-- TODO: outcome or learning (never invent metrics) -->
+</BaseLayout>

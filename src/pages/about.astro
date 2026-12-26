@@ -1,0 +1,131 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CvLink from '../components/about/CvLink.astro';
+import DevTodo from '../components/about/DevTodo.astro';
+import Photo from '../components/about/Photo.astro';
+import StackRow from '../components/about/StackRow.astro';
+import type { AboutPhoto, StackTool } from '../components/about/types';
+
+// Optional. Put the photo in src/assets/about/ and import it, e.g.
+//   import photoSrc from '../assets/about/tetiana.jpg';
+//   const photo: AboutPhoto | undefined = { src: photoSrc, alt: '…' };
+const photo: AboutPhoto | undefined = undefined;
+
+// Short story, one string per paragraph. Keep it to 2-3 short paragraphs.
+// TODO: finish the story (how you got into product design, the problems you like working on,
+// how you work with teams). Only the facts already confirmed in CLAUDE.md are written here.
+const story: string[] = [
+  "I'm Tetiana, a product designer with about two years of experience. I'm currently looking for my next product design role.",
+];
+
+// TODO: list the tools you actually use, in order of importance. Add logos to
+// src/assets/stack/ and import them, e.g.
+//   import figmaIcon from '../assets/stack/figma.svg';
+//   { name: 'Figma', icon: figmaIcon },
+// The section is hidden while the list is empty.
+const stack: StackTool[] = [];
+
+// TODO: CV link, e.g. '/cv.pdf' (file in public/) or a hosted URL. Hidden while empty.
+// The home page and footer link to the same CV, so move this into a shared site config.
+const cvUrl = '';
+---
+
+<BaseLayout
+  title="About"
+  description="About Tetiana Viatkina, product designer: background, tools and CV."
+>
+  <div class="about">
+    <div class="intro">
+      {photo ? <Photo photo={photo} /> : <DevTodo>TODO (optional): add a photo, see src/pages/about.astro</DevTodo>}
+      <h1 class="title">About</h1>
+      <div class="story">
+        {story.map((paragraph) => <p>{paragraph}</p>)}
+        <DevTodo>TODO: finish the short story in src/pages/about.astro</DevTodo>
+      </div>
+    </div>
+
+    {stack.length > 0 ? <StackRow tools={stack} /> : <DevTodo>TODO: add your stack in src/pages/about.astro</DevTodo>}
+
+    {cvUrl ? <CvLink href={cvUrl} /> : <DevTodo>TODO: set the CV link in src/pages/about.astro</DevTodo>}
+  </div>
+</BaseLayout>
+
+<style>
+  /*
+    Page scale for /about and /experiments (same names on both pages). Kept here because this
+    change is limited to these routes; promote to src/styles/tokens.css once the shared type and
+    spacing scale lands. Three text sizes in total, per CLAUDE.md.
+  */
+  .about {
+    --page-width: 45rem; /* 720px */
+    --page-measure: 65ch;
+    --page-gutter: 1.25rem;
+
+    --page-text-l: clamp(1.75rem, 1.4rem + 1.5vw, 2.25rem);
+    --page-text-m: 1.0625rem; /* 17px */
+    --page-text-s: 0.8125rem; /* 13px, mono labels */
+
+    --page-space-xs: 0.25rem;
+    --page-space-s: 0.75rem;
+    --page-space-m: 1rem;
+    --page-space-l: 1.5rem;
+    --page-space-xl: 2.5rem;
+    --page-space-section: 3.5rem;
+
+    --page-radius: 0.5rem;
+    --page-radius-lg: 0.75rem;
+    --page-transition: 150ms ease;
+
+    --page-photo: 10rem;
+    --page-stack-icon: 3rem;
+    --page-stack-item: 4.5rem;
+
+    display: flex;
+    flex-direction: column;
+    gap: var(--page-space-section);
+    max-width: calc(var(--page-width) + 2 * var(--page-gutter));
+    margin-inline: auto;
+    padding: var(--page-space-section) var(--page-gutter);
+    font-size: var(--page-text-m);
+  }
+
+  @media (min-width: 48rem) {
+    .about {
+      --page-gutter: 2rem;
+      --page-space-section: 5rem;
+      --page-photo: 12rem;
+    }
+  }
+
+  .intro {
+    display: flex;
+    flex-direction: column;
+    gap: var(--page-space-l);
+  }
+
+  /* Extra room between the photo and the heading; the heading and story stay close. */
+  .intro > :first-child:not(.title) {
+    margin-bottom: var(--page-space-m);
+  }
+
+  .title {
+    margin: 0;
+    font-size: var(--page-text-l);
+    font-weight: 500;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+  }
+
+  .story {
+    display: flex;
+    flex-direction: column;
+    gap: var(--page-space-m);
+    max-width: var(--page-measure);
+  }
+
+  .story p {
+    margin: 0;
+    line-height: 1.6;
+    text-wrap: pretty;
+  }
+</style>

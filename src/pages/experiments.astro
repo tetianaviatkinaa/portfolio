@@ -1,0 +1,115 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import DevTodo from '../components/experiments/DevTodo.astro';
+import ExperimentGrid from '../components/experiments/ExperimentGrid.astro';
+import type { Experiment } from '../components/experiments/types';
+
+// Concepts and side projects, newest first. Label each one honestly with `kind`.
+// Images go in src/assets/experiments/, imported here, e.g.
+//   import graphenlyImage from '../assets/experiments/graphenly.png';
+//   image: { src: graphenlyImage, alt: 'Graphenly landing page hero section' },
+const allExperiments: Experiment[] = [
+  {
+    // Experiment only (see CLAUDE.md). Stays a draft until its image placeholders are filled in.
+    // TODO: add the image, year and live link, confirm the description, then remove `draft`.
+    title: 'Graphenly landing page',
+    description: 'A landing page I designed and vibe-coded with AI coding tools.',
+    kind: 'side-project',
+    draft: true,
+  },
+  // TODO: add other concepts and side projects that didn't make the home page.
+];
+
+const experiments = allExperiments.filter((item) => import.meta.env.DEV || !item.draft);
+const hasPublished = allExperiments.some((item) => !item.draft);
+---
+
+<BaseLayout
+  title="Experiments"
+  description="Concepts and side projects by Tetiana Viatkina, product designer."
+>
+  <div class="experiments">
+    <header class="intro">
+      <h1 class="title">Experiments</h1>
+      <p class="lede">
+        Smaller things I've designed or built: concepts and side projects. Each one is labeled for
+        what it is.
+      </p>
+    </header>
+
+    {experiments.length > 0 && <ExperimentGrid experiments={experiments} />}
+    {
+      !hasPublished && (
+        <DevTodo>
+          TODO: nothing is published yet, so this page is empty in production. Finish an entry in
+          src/pages/experiments.astro, or hide the Experiments nav link until then.
+        </DevTodo>
+      )
+    }
+  </div>
+</BaseLayout>
+
+<style>
+  /*
+    Page scale for /about and /experiments (same names on both pages). Kept here because this
+    change is limited to these routes; promote to src/styles/tokens.css once the shared type and
+    spacing scale lands. Three text sizes in total, per CLAUDE.md.
+  */
+  .experiments {
+    --page-width: 45rem; /* 720px */
+    --page-measure: 65ch;
+    --page-gutter: 1.25rem;
+
+    --page-text-l: clamp(1.75rem, 1.4rem + 1.5vw, 2.25rem);
+    --page-text-m: 1.0625rem; /* 17px */
+    --page-text-s: 0.8125rem; /* 13px, mono labels */
+
+    --page-space-xs: 0.25rem;
+    --page-space-s: 0.75rem;
+    --page-space-m: 1rem;
+    --page-space-l: 1.5rem;
+    --page-space-xl: 2.5rem;
+    --page-space-section: 3.5rem;
+
+    --page-radius: 0.5rem;
+    --page-radius-lg: 0.75rem;
+    --page-transition: 150ms ease;
+
+    display: flex;
+    flex-direction: column;
+    gap: var(--page-space-section);
+    max-width: calc(var(--page-width) + 2 * var(--page-gutter));
+    margin-inline: auto;
+    padding: var(--page-space-section) var(--page-gutter);
+    font-size: var(--page-text-m);
+  }
+
+  @media (min-width: 48rem) {
+    .experiments {
+      --page-gutter: 2rem;
+      --page-space-section: 5rem;
+    }
+  }
+
+  .intro {
+    display: flex;
+    flex-direction: column;
+    gap: var(--page-space-l);
+  }
+
+  .title {
+    margin: 0;
+    font-size: var(--page-text-l);
+    font-weight: 500;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+  }
+
+  .lede {
+    max-width: var(--page-measure);
+    margin: 0;
+    color: var(--text-muted);
+    line-height: 1.6;
+    text-wrap: pretty;
+  }
+</style>
