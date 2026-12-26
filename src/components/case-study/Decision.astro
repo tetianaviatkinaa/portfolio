@@ -1,0 +1,76 @@
+---
+import type { ImageMetadata } from 'astro';
+import CaseFigure from './CaseFigure.astro';
+import Paragraphs from './Paragraphs.astro';
+
+interface Props {
+  index: number;
+  title: string;
+  decision: string;
+  tradeoff: string;
+  image?: { src: ImageMetadata; alt: string; caption?: string };
+}
+
+const { index, title, decision, tradeoff, image } = Astro.props;
+const headingId = `decision-${index}`;
+---
+
+<li class="decision">
+  <p class="label" aria-hidden="true">Decision {String(index).padStart(2, '0')}</p>
+  <h3 id={headingId}>{title}</h3>
+  <div class="prose">
+    <Paragraphs text={decision} />
+  </div>
+  <div class="tradeoff">
+    <p class="label">Tradeoff</p>
+    <div class="prose">
+      <Paragraphs text={tradeoff} />
+    </div>
+  </div>
+  {image && <CaseFigure src={image.src} alt={image.alt} caption={image.caption} />}
+</li>
+
+<style>
+  .decision {
+    padding-top: var(--case-space-m);
+    border-top: 1px solid var(--border);
+  }
+
+  .label {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: var(--case-text-label);
+    line-height: 1.5;
+    color: var(--text-muted);
+  }
+
+  h3 {
+    margin: var(--case-space-xs) 0 var(--case-space-s);
+    font-size: inherit;
+    font-weight: 500;
+    line-height: 1.4;
+    text-wrap: balance;
+  }
+
+  .prose :global(p) {
+    margin: 0;
+  }
+
+  .prose :global(p + p) {
+    margin-top: var(--case-space-s);
+  }
+
+  .tradeoff {
+    margin-top: var(--case-space-m);
+    padding-inline-start: var(--case-space-m);
+    border-inline-start: 2px solid var(--border);
+  }
+
+  .tradeoff .label {
+    margin-bottom: var(--case-space-xs);
+  }
+
+  .decision > :global(.figure) {
+    margin-top: var(--case-space-m);
+  }
+</style>
